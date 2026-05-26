@@ -116,7 +116,7 @@ df['technical_skills']=(df['python_skill']+df['ml_skill']+df['dsa_skill']+df['we
 df.head()
 
 #salary per month
-df['salary_per month']=df['salary_lpa']*12
+df['salary_per_month']=df['salary_lpa']*12
 df.tail()
 
 #average of soft skills
@@ -131,7 +131,7 @@ df['experience_score']=(df['internships']*2+df['projects'])
 
 #MODEL
 
-X = df[['student_id', 'coding_score', 'resume_score']]
+X = df[['technical_skills','experience_score','salary_per_month','skill_academic_ratio', 'soft_skills']]
 y = df['placed']
 X = pd.get_dummies(X, drop_first=True)
 
@@ -150,7 +150,7 @@ model.fit(X_train, y_train)
 y_pred=model.predict(X_test)
 
 #testing accuracy
-accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy_score(y_test, y_pred))
 
 #RMSE and R2
 from sklearn.metrics import r2_score, mean_squared_error

@@ -10,11 +10,11 @@ from sklearn.metrics import accuracy_score
 #load the dataset
 df = pd.read_csv('Placement salary.csv')
 
-X = df[['student_id', 'coding_score', 'resume_score']]
+X = df[['technical_skills','experience_score','salary_per_month','soft_skills','skill_academic_ratio']]
 y = df['placed']
 X = pd.get_dummies(X, drop_first=True)
 
-#Split the data
+#Split data
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 
 scaler = StandardScaler()
@@ -29,9 +29,9 @@ model.fit(X_train, y_train)
 y_pred=model.predict(X_test)
 
 #testing accuracy
-accuracy = accuracy_score(y_test, y_pred)
+print("Accuracy:", accuracy_score(y_test, y_pred))
 
-#RMSE and R2
+#predict RMSE,R2
 from sklearn.metrics import r2_score, mean_squared_error
 
 y_pred = model.predict(X_test)
